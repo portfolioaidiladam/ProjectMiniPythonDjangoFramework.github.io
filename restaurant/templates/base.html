@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Lemon - {% block title %}{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo">
+          <img src="{% static 'img/logo.png' %}" alt="Little Lemon" height="50" />
+          <span>LITTLE LEMON</span>
+        </div>
+        <ul class="nav-menu">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'menu' %}">Menu</a></li>
+          <li><a href="{% url 'book' %}">Book</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>{% block content %} {% endblock %}</main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="{% static 'img/logo.png' %}" alt="Little Lemon" height="30" />
+        </div>
+        <p>Copyright Little Lemon</p>
+      </div>
+    </footer>
+  </body>
+</html>
